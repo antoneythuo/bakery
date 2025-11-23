@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS ingredients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    stock DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    unit VARCHAR(50) NOT NULL,
+    cost_per_unit DECIMAL(10, 2) NOT NULL,
+    min_stock DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    category_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+);
