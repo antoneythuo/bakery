@@ -358,9 +358,9 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Settings -->
+            <!-- Debts -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardSettings"
+                android:id="@+id/cardDebts"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
@@ -379,16 +379,24 @@
                     <ImageView
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:src="@drawable/ic_settings"
+                        android:src="@drawable/ic_debts"
                         app:tint="@color/primary"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Settings"
+                        android:text="Debts"
                         android:textSize="16sp"
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_marginTop="8dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tvRDebtsCount"
+                        android:text="-"
+                        android:textSize="20sp"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS recipe_packets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  recipe_id INT NOT NULL,
+  packets_count INT NOT NULL DEFAULT 0,
+  last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT NULL,
+  comment VARCHAR(255) NULL,
+  FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_recipe (recipe_id)
+);

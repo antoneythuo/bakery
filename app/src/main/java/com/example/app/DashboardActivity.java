@@ -27,7 +27,7 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView tvUserName;
     private ImageView ivLogout;
     private CardView cardRecipes, cardInventory, cardProduction, cardPackets, cardCustomers, cardSales, cardReports,
-            cardSettings;
+            cardDebts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,7 +74,7 @@ public class DashboardActivity extends AppCompatActivity {
         cardCustomers = findViewById(R.id.cardCustomers);
         cardSales = findViewById(R.id.cardSales);
         cardReports = findViewById(R.id.cardReports);
-        cardSettings = findViewById(R.id.cardSettings);
+        cardDebts = findViewById(R.id.cardDebts);
     }
 
     private void setupClickListeners() {
@@ -91,14 +91,15 @@ public class DashboardActivity extends AppCompatActivity {
                     title = "Production";
                 else if (view.getId() == R.id.cardPackets)
                     title = "Packets";
-                else if (view.getId() == R.id.cardCustomers)
-                    title = "Customers";
-                else if (view.getId() == R.id.cardSales)
+                else if (view.getId() == R.id.cardCustomers) {
+                    startActivity(new Intent(DashboardActivity.this, CustomersActivity.class));
+                    return;
+                } else if (view.getId() == R.id.cardSales)
                     title = "Sales";
                 else if (view.getId() == R.id.cardReports)
                     title = "Reports";
-                else if (view.getId() == R.id.cardSettings)
-                    title = "Settings";
+                else if (view.getId() == R.id.cardDebts)
+                    title = "Debts";
 
                 intent.putExtra("TITLE", title);
                 startActivity(intent);
@@ -126,11 +127,23 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        cardPackets.setOnClickListener(listener);
+        cardPackets.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(DashboardActivity.this, com.example.app.packets.PacketsActivity.class));
+            }
+        });
         cardCustomers.setOnClickListener(listener);
-        cardSales.setOnClickListener(listener);
+
+        cardSales.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(DashboardActivity.this, com.example.app.sales.LogSaleActivity.class));
+            }
+        });
+
         cardReports.setOnClickListener(listener);
-        cardSettings.setOnClickListener(listener);
+        cardDebts.setOnClickListener(listener);
 
         ivLogout.setOnClickListener(new View.OnClickListener() {
             @Override

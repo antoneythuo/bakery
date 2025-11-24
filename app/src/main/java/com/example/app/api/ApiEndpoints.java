@@ -19,4 +19,12 @@ public class ApiEndpoints {
     public static final String URL_GET_RECIPES = ROOT_URL + "get_recipes.php";
     public static final String URL_GET_RECIPE_DETAIL = ROOT_URL + "get_recipe.php";
     public static final String URL_UPDATE_RECIPE = ROOT_URL + "update_recipe.php";
+    public static final String URL_GET_PACKETS_OVERVIEW = ROOT_URL + "get_packets_overview.php";
+    public static final String URL_ADD_PACKETS = ROOT_URL + "add_packets.php";
+    public static final String URL_SET_PACKETS = ROOT_URL + "set_packets.php";
+    public static final String URL_REMOVE_PACKETS = ROOT_URL + "remove_packets.php";
+    public static final String URL_GET_CUSTOMERS = ROOT_URL + "get_customers.php";
+    public static final String URL_ADD_CUSTOMER = ROOT_URL + "add_customer.php";
+    public static final String URL_GET_RECIPES_WITH_PACKETS = ROOT_URL + "get_recipes_with_packets.php";
+    public static final String URL_LOG_SALE = ROOT_URL + "log_sale.php";
 }

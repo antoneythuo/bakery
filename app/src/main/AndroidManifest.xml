@@ -36,6 +36,10 @@
         <activity android:name="com.example.app.RecipeListActivity" />
         <activity android:name="com.example.app.AddRecipeActivity" />
         <activity android:name="com.example.app.RecipeDetailActivity" />
+        <activity android:name="com.example.app.packets.PacketsActivity" />
+        <activity android:name="com.example.app.CustomersActivity" />
+        <activity android:name="com.example.app.AddCustomerActivity" />
+        <activity android:name="com.example.app.sales.LogSaleActivity" />
 
     </application>
 
