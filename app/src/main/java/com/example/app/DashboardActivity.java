@@ -142,8 +142,19 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        cardReports.setOnClickListener(listener);
-        cardDebts.setOnClickListener(listener);
+        cardReports.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(DashboardActivity.this, com.example.ness2.reports.ReportsActivity.class));
+            }
+        });
+
+        cardDebts.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(DashboardActivity.this, com.example.ness2.debts.DebtsActivity.class));
+            }
+        });
 
         ivLogout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -171,8 +182,8 @@ public class DashboardActivity extends AppCompatActivity {
                                 tvProduction.setText(String.valueOf(data.getInt("production")));
                                 tvPackets.setText(String.valueOf(data.getInt("packets")));
                                 tvCustomers.setText(String.valueOf(data.getInt("customers")));
-                                tvSales.setText("$" + data.getInt("sales"));
-                                tvReports.setText(String.valueOf(data.getInt("reports")));
+                                tvSales.setText("-");
+                                tvReports.setText("-");
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();

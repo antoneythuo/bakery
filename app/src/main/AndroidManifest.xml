@@ -39,7 +39,10 @@
         <activity android:name="com.example.app.packets.PacketsActivity" />
         <activity android:name="com.example.app.CustomersActivity" />
         <activity android:name="com.example.app.AddCustomerActivity" />
+        <activity android:name="com.example.app.CustomerDetailActivity" />
         <activity android:name="com.example.app.sales.LogSaleActivity" />
+        <activity android:name="com.example.ness2.debts.DebtsActivity" />
+        <activity android:name="com.example.ness2.reports.ReportsActivity" />
 
     </application>
 

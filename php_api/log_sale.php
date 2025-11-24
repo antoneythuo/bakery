@@ -103,6 +103,28 @@ try {
         $stmt->bind_param("iid", $sale_id, $customer_id, $total_amount);
         $stmt->execute();
         $stmt->close();
+    } else {
+        // Record Payment in payments table
+        $customer_name = "Walk-in Customer";
+        if ($customer_id) {
+            $stmt = $conn->prepare("SELECT customer_name FROM customer WHERE customer_id = ?");
+            $stmt->bind_param("i", $customer_id);
+            $stmt->execute();
+            $res = $stmt->get_result();
+            if ($row = $res->fetch_assoc()) {
+                $customer_name = $row['customer_name'];
+            }
+            $stmt->close();
+        }
+
+        $payment_date = $sale_date;
+        $payment_time = date('H:i:s');
+        $payment_type = 'SALE';
+
+        $stmt = $conn->prepare("INSERT INTO payments (customer_name, amount, payment_date, payment_time, type) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param("sdsss", $customer_name, $total_amount, $payment_date, $payment_time, $payment_type);
+        $stmt->execute();
+        $stmt->close();
     }
 
     $conn->commit();

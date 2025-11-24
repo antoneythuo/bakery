@@ -3,8 +3,8 @@
   <component name="deploymentTargetSelector">
     <selectionStates>
       <SelectionState runConfigName="app">
-        <option name="selectionMode" value="DIALOG" />
-        <DropdownSelection timestamp="2025-11-23T20:32:14.752218700Z">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DropdownSelection timestamp="2025-11-24T11:42:41.050937300Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\M1000\.android\avd\Pixel_9.avd" />
@@ -15,7 +15,7 @@
           <targets>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="Default" identifier="serial=192.168.100.204:36439;connection=c6e5e5f5" />
+                <DeviceId pluginId="Default" identifier="serial=192.168.100.204:37359;connection=495e6fe0" />
               </handle>
             </Target>
             <Target type="DEFAULT_BOOT">

@@ -38,6 +38,14 @@ public class CustomersActivity extends AppCompatActivity {
         rvCustomers.setLayoutManager(new LinearLayoutManager(this));
         rvCustomers.setAdapter(adapter);
 
+        adapter.setOnItemClickListener(customer -> {
+            Intent intent = new Intent(CustomersActivity.this, CustomerDetailActivity.class);
+            intent.putExtra(CustomerDetailActivity.EXTRA_CUSTOMER_ID, customer.getId());
+            intent.putExtra(CustomerDetailActivity.EXTRA_CUSTOMER_NAME, customer.getName());
+            intent.putExtra(CustomerDetailActivity.EXTRA_SELLING_PRICE, customer.getSellingPrice());
+            startActivity(intent);
+        });
+
         fabAddCustomer.setOnClickListener(v -> {
             Intent intent = new Intent(CustomersActivity.this, AddCustomerActivity.class);
             startActivity(intent);
